@@ -1,0 +1,82 @@
+{
+  "name": "crt-retro",
+  "displayName": "CRT Retro Effect",
+  "description": "Windows Terminal style retro CRT effect (phosphor glow + scanlines) for the whole VS Code window. Works with any color theme.",
+  "version": "0.1.0",
+  "publisher": "nathan",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Themes",
+    "Other"
+  ],
+  "keywords": [
+    "crt",
+    "retro",
+    "scanlines",
+    "glow",
+    "terminal"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "crtRetro.enable",
+        "title": "CRT Retro: Enable Effect"
+      },
+      {
+        "command": "crtRetro.disable",
+        "title": "CRT Retro: Disable Effect"
+      }
+    ],
+    "configuration": {
+      "title": "CRT Retro Effect",
+      "properties": {
+        "crtRetro.scope": {
+          "type": "string",
+          "enum": [
+            "workbench",
+            "editorOnly"
+          ],
+          "default": "workbench",
+          "description": "Apply the effect to the entire VS Code window, or only the text editor area.",
+          "enumDescriptions": [
+            "Entire window: editor, sidebar, terminal, status bar",
+            "Only the text editor view"
+          ]
+        },
+        "crtRetro.glowRadius": {
+          "type": "number",
+          "default": 3,
+          "minimum": 0,
+          "maximum": 12,
+          "description": "Phosphor glow radius in pixels (0 disables glow). Mirrors the Gaussian blur pass in Windows Terminal's Retro.hlsl."
+        },
+        "crtRetro.scanlineIntensity": {
+          "type": "number",
+          "default": 0.4,
+          "minimum": 0,
+          "maximum": 0.6,
+          "description": "How dark the scanline rows are (0 disables scanlines). Retro.hlsl multiplies alternate rows by 0.5; ~0.25 overlay matches that visually."
+        },
+        "crtRetro.scanlinePeriod": {
+          "type": "number",
+          "default": 2,
+          "minimum": 2,
+          "maximum": 8,
+          "description": "Total height of one scanline cycle in pixels (half lit, half darkened). Retro.hlsl uses the DPI scale factor; 2px matches 100% scaling."
+        },
+        "crtRetro.flicker": {
+          "type": "boolean",
+          "default": false,
+          "description": "Add a very subtle CRT brightness flicker (not part of the original shader, off by default)."
+        }
+      }
+    }
+  }
+}
