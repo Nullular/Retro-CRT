@@ -1,0 +1,6 @@
+.vscode/**
+.vscodeignore
+images/**
+*.vsix
+**/*.map
+**/.git/**
