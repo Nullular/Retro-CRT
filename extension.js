@@ -124,10 +124,11 @@ function stripInjection(content) {
         return content;
     }
     const end = content.indexOf(END_MARK, start);
-    if (end === -1) {
-        return content.slice(0, start);
-    }
-    return content.slice(0, start) + content.slice(end + END_MARK.length);
+    const tail = end === -1 ? '' : content.slice(end + END_MARK.length);
+    // Enable wraps the block in newlines; drop those too, so Disable restores
+    // the bundle byte-for-byte and repeated enable/disable cycles don't
+    // accumulate blank lines.
+    return content.slice(0, start).replace(/\n$/, '') + tail.replace(/^\n/, '');
 }
 
 function isEnabledOnDisk(file) {

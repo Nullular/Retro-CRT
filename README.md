@@ -75,6 +75,7 @@ strips the block out again by its markers.
 - **"Your installation appears to be corrupt"** — VS Code shows this notice once
   after patching. It is harmless and expected; click the gear on the
   notification and choose *Don't Show Again*.
+  This is due to a checksum change which is what VS should do and I refuse to touch any suppression settings.
 - **VS Code updates wipe the effect**, because they replace the workbench
   bundle. RetroCRT notices on startup and offers a one-click re-apply.
 - **System-scope installs** (VS Code under `Program Files`) need VS Code run as
